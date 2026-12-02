@@ -1,16 +1,19 @@
-# Panoptic segmentation of nuclei and tissue in advanced melanoma
+<div align="center">
 
-**Bachelor’s thesis · Technische Hochschule Ingolstadt, WS242025**
+<h1>Panoptic segmentation in advanced melanoma</h1>
+<p><strong>Bachelor’s thesis · Technische Hochschule Ingolstadt, WS242025</strong></p>
 
-Can one model segment both individual nuclei and the surrounding tissue? This project compares joint and task-specific U-Net++ models on melanoma histology images.
+<p>Can one network segment both nuclei and tissue in the same histology patch?</p>
 
-![H&E patch, expert nuclei and tissue masks, and multi-task predictions](docs/figures/multitask-primary-roi-20.png)
+<img src="docs/figures/multitask-primary-roi-20.png" alt="Five panels showing the input patch, expert nuclei and tissue masks, and the two multi-task predictions." width="100%">
 
-*Primary melanoma, ROI 20. Expert annotations and multi-task predictions for the same patch (Fig. 30a).*
+<p><sub><b>Primary melanoma.</b> The multi-task model traces the tumor–stroma boundary but misses the narrow strip of blue tissue at the upper left.</sub></p>
+
+</div>
 
 ## Validation results
 
-164 regions of interest for training, 42 for validation. Mean F1 across three foreground classes per task.
+Models were trained on 164 regions of interest and validated on 42. Each score is the mean F1 across three foreground classes.
 
 | Model | Nuclei mean F1 | Tissue mean F1 |
 | --- | ---: | ---: |
@@ -20,6 +23,6 @@ Can one model segment both individual nuclei and the surrounding tissue? This pr
 
 ![Metastatic melanoma patch, expert nuclei mask and HoVer prediction](docs/figures/hover-metastatic-roi-14.png)
 
-*Metastatic melanoma, ROI 14. HoVer labels some other nuclei (green) as lymphocytes (magenta) (Fig. 24b).*
+**Metastatic melanoma.** Compare the annotation (center) with the HoVer prediction (right). Several nuclei marked green in the annotation are classified as lymphocytes (magenta).
 
 Images and expert annotations from the [PUMA dataset](https://puma.grand-challenge.org/dataset/) (CC0 1.0).
