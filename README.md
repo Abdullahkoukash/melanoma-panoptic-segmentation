@@ -3,11 +3,9 @@
 <h1>Panoptic segmentation in advanced melanoma</h1>
 <p><strong>Bachelor’s thesis · Technische Hochschule Ingolstadt, WS242025</strong></p>
 
-<p>Can one network segment both nuclei and tissue in the same histology patch?</p>
+<p>The thesis compares four U-Net++ variants for nuclei segmentation (baseline, foreground-guided, cascaded and HoVer), an attention model for tissue, and a joint model for both tasks.</p>
 
-<img src="docs/figures/multitask-primary-roi-20.png" alt="Five panels showing the input patch, expert nuclei and tissue masks, and the two multi-task predictions." width="100%">
-
-<p><sub><b>Primary melanoma.</b> The multi-task model traces the tumor–stroma boundary but misses the narrow strip of blue tissue at the upper left.</sub></p>
+<img src="docs/figures/multitask-architecture.png" alt="Multi-task experiment: a histology patch passes through a shared DenseNet-121 encoder and two separate U-Net++ decoders, each with a 1×1 convolutional head for its mask." width="100%">
 
 </div>
 
@@ -20,6 +18,12 @@ Models were trained on 164 regions of interest and validated on 42. Each score i
 | [U-Net++ with HoVer maps](Hover/model_nuc.py) | **0.7515** | — |
 | [Attention U-Net++](tissue_seg/model.py) | — | 0.6373 |
 | [Multi-task U-Net++](MTL/MTL_unetpp.py) | 0.6599 | **0.7229** |
+
+## Prediction examples
+
+![H&E patch, expert nuclei and tissue masks, and multi-task predictions](docs/figures/multitask-primary-roi-20.png)
+
+**Primary melanoma.** The multi-task model traces the tumor–stroma boundary but misses the narrow strip of blue tissue at the upper left.
 
 ![Metastatic melanoma patch, expert nuclei mask and HoVer prediction](docs/figures/hover-metastatic-roi-14.png)
 
